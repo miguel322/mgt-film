@@ -31,7 +31,7 @@ jobs:
         working-directory: src
         env:
           CRAFT_FONTS_DIR: ${{ github.workspace }}/craft-fonts
-        run: cargo build --release --bin filmcraft
+        run: cargo build --release --locked --bin filmcraft
       - name: Package portable ZIP
         shell: pwsh
         run: |
@@ -63,8 +63,8 @@ jobs:
         env:
           CRAFT_FONTS_DIR: ${{ github.workspace }}/craft-fonts
         run: |
-          cargo build --release --bin filmcraft --target aarch64-apple-darwin
-          cargo build --release --bin filmcraft --target x86_64-apple-darwin
+          cargo build --release --locked --bin filmcraft --target aarch64-apple-darwin
+          cargo build --release --locked --bin filmcraft --target x86_64-apple-darwin
           mkdir -p "../dist/MGT Film.app/Contents/MacOS" "../dist/MGT Film.app/Contents/Resources"
           lipo -create -output "../dist/MGT Film.app/Contents/MacOS/filmcraft" \
             "target/aarch64-apple-darwin/release/filmcraft" \
