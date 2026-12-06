@@ -71,7 +71,7 @@ pub(crate) fn check(app: &mut FilmcraftApp) -> Result<Value, String> {
     #[cfg(not(target_arch = "wasm32"))]
     {
         if app.updates_rt.disabled {
-            return Err("Updates are managed by ArtCraft Launcher.".into());
+            return Err("Updates are managed by MGT Client.".into());
         }
         app.updates_rt.check_requested = true;
         app.updates_rt.manual_window_open = true;
@@ -165,7 +165,7 @@ pub(crate) fn show(app: &mut FilmcraftApp, ui: &mut egui::Ui) {
     #[cfg(target_arch = "wasm32")]
     if app.updates_rt.manual_window_open {
         let mut open = true;
-        egui::Window::new(crate::i18n::t("FilmCraft Updates"))
+        egui::Window::new(crate::i18n::t("MGT Film Updates"))
             .open(&mut open)
             .collapsible(false)
             .resizable(false)

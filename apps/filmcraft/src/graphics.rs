@@ -156,7 +156,7 @@ fn failure_message_for(error: &str, failed: &[(Mode, String)], log: Option<&Path
             None => text.to_string(),
         }
     };
-    let mut msg = format!("FilmCraft could not start its window: {}\n", shorten(error));
+    let mut msg = format!("MGT Film could not start its window: {}\n", shorten(error));
     if !failed.is_empty() {
         msg.push_str("\nGraphics modes tried:\n");
         for (mode, err) in failed {

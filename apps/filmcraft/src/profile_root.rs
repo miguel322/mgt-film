@@ -6,8 +6,8 @@ use std::path::PathBuf;
 use craft_nightly::AppProfileSpec;
 
 pub const APP_ID: &str = "filmcraft";
-pub const DISPLAY_NAME: &str = "FilmCraft";
-pub const STABLE_DIR_NAMES: &[&str] = &["filmcraft", "FilmCraft"];
+pub const DISPLAY_NAME: &str = "MGT Film";
+pub const STABLE_DIR_NAMES: &[&str] = &["filmcraft", "MGT Film"];
 pub const FORBIDDEN_ENV_VARS: &[&str] = &["FILMCRAFT_DATA_DIR"];
 /// The portable marker `filmcraft_engine::autosave` looks for beside the executable.
 pub const PORTABLE_MARKERS: &[&str] = &["portable.txt"];
@@ -81,7 +81,7 @@ fn extra_forbidden_roots(env: &impl Fn(&str) -> Option<OsString>) -> Vec<PathBuf
 
     #[cfg(target_os = "macos")]
     {
-        let mut roots = vec![PathBuf::from("/Applications/FilmCraft.app")];
+        let mut roots = vec![PathBuf::from("/Applications/MGT Film.app")];
         if let Some(home) = non_empty_abs_env(env, "HOME") {
             let library = home.join("Library");
             roots.push(library.join("Preferences/ai.storyteller.filmcraft.plist"));
